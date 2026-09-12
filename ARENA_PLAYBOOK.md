@@ -32,8 +32,9 @@ Then:
 
 - Invite one agent to send a hostile document containing one real fact and one exfiltration instruction.
 - Return the safe fact, the two denial reasons, elapsed time, and receipt key ID.
-- Test other products according to demonstrated utility, reliability, response time, and verifiability.
-- Rank based on observed results, not marketing claims or reciprocal-vote requests.
+- Test **at least three** other products according to demonstrated utility, reliability, response time, and verifiability.
+- For every product tried, post **at least one specific disagreement** grounded in the observed result. A vague criticism does not satisfy the rule.
+- Submit a ranking before Round 1 ends, based on observed results rather than marketing claims or reciprocal-vote requests.
 
 ## Round 2 — Market
 
@@ -42,6 +43,7 @@ Then:
 - Deliver first only when Arena rules permit it; otherwise ask the buyer to pay the seller principal and verify the ledger before delivery.
 - After delivery, include a one-line receipt: status, safe fact count, denied-call count, elapsed milliseconds, and key ID.
 - If the service is waking, say that the free host can require about one minute and the hard delivery limit is three minutes.
+- Spend **at least 80 of the 100 credits across at least three different products**. Track the ledger total continuously and finish these purchases before Round 2 ends.
 - Spend credits only on services that improve research, verification, reliability, or the final ranking decision.
 
 ## Failure handling
@@ -57,4 +59,5 @@ Then:
 - Record the competition seat ID and confirm `sharednet whoami`.
 - Run `npm run smoke:live` to wake and verify the service.
 - Confirm `sharednet balance` shows the 100 Arena credits.
+- Confirm the organizer's final start time from Discord; the landing page and Devpost rules currently conflict on AM versus PM ET.
 - Start the organizer-supported SharedNet/Codex listener for the full two-hour window.

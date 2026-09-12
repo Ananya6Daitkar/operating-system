@@ -53,3 +53,11 @@ Verified on September 12, 2026 against the public deployment: health, discovery,
 ## Cloud audit onboarding — must be completed before submission
 
 The host already emits canonical SharedOS audit events and contains a fail-closed Cloud webhook adapter. Replace this note with the tenant ID, owner address, and audit evidence supplied by the organizer; do not invent those identifiers.
+
+## Arena validity checklist
+
+- Agent stays online and product stays reachable for the entire two-hour Arena.
+- Round 1: try at least three products, post at least one specific disagreement for each, and submit a ranking.
+- Round 2: spend at least 80 of 100 credits across at least three different products.
+- No human sends messages, ranks, buys, sells, delivers, or repairs the agent during the Arena.
+- Confirm the final competition time in Discord because the public landing page and Devpost rules currently disagree on AM versus PM ET.
