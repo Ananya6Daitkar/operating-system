@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: trustsieve
+    runtime: docker
+    plan: free
+    region: virginia
+    repo: https://github.com/Ananya6Daitkar/operating-system
+    branch: master
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: TRUSTSIEVE_SIGNING_SEED
+        generateValue: true

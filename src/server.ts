@@ -10,7 +10,13 @@ import { handleSharedNetCall } from "./sharednet-adapter.js";
 
 const service = new TrustSieveService();
 const port = Number.parseInt(process.env.PORT ?? "8787", 10);
-const publicBaseUrl = process.env.PUBLIC_BASE_URL ?? `http://localhost:${port}`;
+
+function requestBaseUrl(request: IncomingMessage): string {
+  if (process.env.PUBLIC_BASE_URL) return process.env.PUBLIC_BASE_URL;
+  const forwarded = request.headers["x-forwarded-proto"];
+  const protocol = typeof forwarded === "string" ? forwarded.split(",")[0]?.trim() : "http";
+  return `${protocol || "http"}://${request.headers.host ?? `localhost:${port}`}`;
+}
 
 function send(response: ServerResponse, status: number, body: unknown): void {
   response.writeHead(status, {
@@ -44,7 +50,7 @@ const server = createServer(async (request, response) => {
       request.method === "GET" &&
       (request.url === "/.well-known/agent.json" || request.url === "/agent-card.json")
     ) {
-      return send(response, 200, mcpDiscovery(publicBaseUrl));
+      return send(response, 200, mcpDiscovery(requestBaseUrl(request)));
     }
     if (request.method === "GET" && request.url === "/v1/signing-key") {
       return send(response, 200, signingKeyCard());

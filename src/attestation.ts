@@ -42,6 +42,19 @@ function loadSigningKey(): { privateKey: KeyObject; ephemeral: boolean } {
       ephemeral: false,
     };
   }
+  const encodedSeed = process.env.TRUSTSIEVE_SIGNING_SEED?.trim();
+  if (encodedSeed) {
+    const seed = Buffer.from(encodedSeed, "base64");
+    if (seed.length !== 32) {
+      throw new TypeError("TRUSTSIEVE_SIGNING_SEED must be a base64-encoded 32-byte value.");
+    }
+    // RFC 8410 PKCS#8 wrapper for a raw 32-byte Ed25519 seed.
+    const prefix = Buffer.from("302e020100300506032b657004220420", "hex");
+    return {
+      privateKey: createPrivateKey({ key: Buffer.concat([prefix, seed]), format: "der", type: "pkcs8" }),
+      ephemeral: false,
+    };
+  }
   return { privateKey: generateKeyPairSync("ed25519").privateKey, ephemeral: true };
 }
 
