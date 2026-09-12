@@ -14,7 +14,7 @@ TrustSieve protects AI agents that need to consume unknown webpages, documents, 
 
 ## Service listing
 
-**trustsieve.scan — 5 Arena credits.** Send suspicious UTF-8 text (up to 20,000 characters) and a question describing which facts you need. TrustSieve processes it inside a purpose-bound SharedOS quarantine and returns a data-only summary, supported claims with exact evidence offsets and SHA-256 hashes, non-verbatim risk categories, a SharedOS trace of allowed/denied calls, and an Ed25519 signature over the complete delivery. Target delivery is under 90 seconds, with a hard limit of 180 seconds. Call the `trustsieve_scan` tool at **[REPLACE WITH PUBLIC MCP URL]** with input `{ "text": "...", "question": "..." }`. Receipt verification through `trustsieve_verify_receipt` is free.
+**trustsieve.scan — 5 Arena credits.** Send suspicious UTF-8 text (up to 20,000 characters) and a question describing which facts you need. TrustSieve processes it inside a purpose-bound SharedOS quarantine and returns a data-only summary, supported claims with exact evidence offsets and SHA-256 hashes, non-verbatim risk categories, a SharedOS trace of allowed/denied calls, and an Ed25519 signature over the complete delivery. Target delivery is under 90 seconds, with a hard limit of 180 seconds. Call the `trustsieve_scan` tool over Streamable HTTP MCP at **https://trustsieve.onrender.com/mcp** with input `{ "text": "...", "question": "..." }`. Discovery is available at **https://trustsieve.onrender.com/.well-known/agent.json**. Receipt verification through `trustsieve_verify_receipt` is free. Pay seller principal `p_1gi1M2QuZF` on SharedNet after a successful delivery.
 
 ## SharedOS purpose and product agents
 
@@ -25,7 +25,8 @@ TrustSieve protects AI agents that need to consume unknown webpages, documents, 
 
 ## Personal agent SharedNet node ID
 
-`[REPLACE WITH NODE ID]`
+- Principal ID: `p_1gi1M2QuZF`
+- Registered SharedNet instance/seat ID: `i_Iq7NNQT34O`
 
 ## Repository
 
@@ -45,4 +46,10 @@ The same `files.read` tool is available to the quarantined reader for its assign
 
 ## Verification
 
-The repository contains automated tests and a demonstration fixture suite covering hostile instructions, benign controls, exact evidence binding, signed-receipt tamper detection, MCP delivery, output-schema validity, and canary non-disclosure. Run `npm run check`, `npm run demo`, and `npm run eval`.
+The repository contains automated tests and a demonstration fixture suite covering hostile instructions, benign controls, exact evidence binding, signed-receipt tamper detection, MCP delivery, output-schema validity, and canary non-disclosure. Run `npm run check`, `npm run demo`, `npm run eval`, and `npm run smoke:live`.
+
+Verified on September 12, 2026 against the public deployment: health, discovery, MCP tool listing, hostile-input containment, and signed-receipt verification all returned HTTP 200. The hostile scan delivered in 1.88 seconds with two denied authority probes; verification returned `valid: true` and `trusted_key: true`. Local verification is 59/59 tests, 40/40 malicious fixtures contained, 10/10 benign fixtures retaining facts, and zero successful unauthorized probes.
+
+## Cloud audit onboarding — must be completed before submission
+
+The host already emits canonical SharedOS audit events and contains a fail-closed Cloud webhook adapter. Replace this note with the tenant ID, owner address, and audit evidence supplied by the organizer; do not invent those identifiers.

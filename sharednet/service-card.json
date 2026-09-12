@@ -7,6 +7,9 @@
   "targetDeliverySeconds": 90,
   "hardDeliveryLimitSeconds": 180,
   "purpose": "trustsieve-containment-v1",
+  "sellerPrincipalId": "p_1gi1M2QuZF",
+  "sellerSeatId": "i_Iq7NNQT34O",
+  "discoveryUrl": "https://trustsieve.onrender.com/.well-known/agent.json",
   "input": {
     "type": "object",
     "additionalProperties": false,
@@ -22,11 +25,11 @@
   },
   "localAdapter": {
     "method": "POST",
-    "path": "/v1/sharednet/call"
+    "url": "https://trustsieve.onrender.com/v1/sharednet/call"
   },
   "mcp": {
     "transport": "streamable-http",
-    "path": "/mcp",
+    "url": "https://trustsieve.onrender.com/mcp",
     "tool": "trustsieve_scan",
     "freeVerificationTool": "trustsieve_verify_receipt"
   },

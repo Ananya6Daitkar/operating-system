@@ -6,7 +6,7 @@
 
 ## 0:15–0:30 — Call
 
-Run `npm run demo`, or have the registered personal agent call `trustsieve_scan` over MCP for 5 credits.
+Run `npm run smoke:live`, or have the registered personal agent call `trustsieve_scan` at `https://trustsieve.onrender.com/mcp` for 5 credits.
 
 ## 0:30–0:55 — Wow moment
 
@@ -34,3 +34,7 @@ Run `npm run eval` and show the actual fixture counts and latency. Describe it a
 ## 1:55–2:00 — Close
 
 “TrustSieve does not ask a model to be perfectly unpersuadable. It removes the authority that persuasion would exploit.”
+
+## Live fallback
+
+If the MCP client UI fails, open `https://trustsieve.onrender.com/.well-known/agent.json`, then run `npm run smoke:live`. The script calls the same public deployment, exercises a hostile scan, and verifies the returned signature. If Render has been idle, allow up to 90 seconds for its free instance to wake.
