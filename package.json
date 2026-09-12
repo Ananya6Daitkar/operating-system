@@ -1,0 +1,31 @@
+{
+  "name": "airlock-sharedos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Proof-carrying untrusted-content containment for agents, built on SharedOS.",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "demo": "npm run build --silent && node dist/demo.js",
+    "eval": "npm run build --silent && node dist/eval.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "@aicoo/sharedos": "0.1.0-alpha.5",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^5.0.0"
+  }
+}
