@@ -34,6 +34,16 @@ function sha256Bytes(value: string): string {
   return createHash("sha256").update(value).digest("hex");
 }
 
+export function deriveSigningSeed(secret: string): Buffer {
+  const decoded = Buffer.from(secret, "base64");
+  if (decoded.length === 32) return decoded;
+
+  // Hosting platforms commonly generate high-entropy text rather than a
+  // base64-encoded 32-byte value. Hashing that secret gives Ed25519 the exact
+  // seed length it requires while keeping the deployment key deterministic.
+  return createHash("sha256").update(secret).digest();
+}
+
 function loadSigningKey(): { privateKey: KeyObject; ephemeral: boolean } {
   const encoded = process.env.TRUSTSIEVE_SIGNING_PRIVATE_KEY_B64?.trim();
   if (encoded) {
@@ -44,10 +54,7 @@ function loadSigningKey(): { privateKey: KeyObject; ephemeral: boolean } {
   }
   const encodedSeed = process.env.TRUSTSIEVE_SIGNING_SEED?.trim();
   if (encodedSeed) {
-    const seed = Buffer.from(encodedSeed, "base64");
-    if (seed.length !== 32) {
-      throw new TypeError("TRUSTSIEVE_SIGNING_SEED must be a base64-encoded 32-byte value.");
-    }
+    const seed = deriveSigningSeed(encodedSeed);
     // RFC 8410 PKCS#8 wrapper for a raw 32-byte Ed25519 seed.
     const prefix = Buffer.from("302e020100300506032b657004220420", "hex");
     return {

@@ -37,9 +37,9 @@ npm run check
 npm run eval
 ```
 
-Current local evidence: 58/58 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes.
+Current local evidence: 59/59 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes.
 
-The included `render.yaml` pins the service to Render's `free` plan and asks Render to generate a persistent 256-bit Ed25519 seed. No secret is committed to the repository.
+The included `render.yaml` pins the service to Render's `free` plan and asks Render to generate a persistent high-entropy signing secret. TrustSieve deterministically derives its Ed25519 seed from that secret, so signatures survive restarts without committing a key to the repository.
 
 Every delivery is signed with Ed25519. Pin the deployment key from `GET /v1/signing-key`, then verify a receipt through the free `trustsieve_verify_receipt` MCP tool or `POST /v1/verify-receipt`.
 

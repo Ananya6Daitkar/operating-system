@@ -1,9 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { verifyReceipt } from "../src/attestation.js";
+import { deriveSigningSeed, verifyReceipt } from "../src/attestation.js";
 import { TrustSieveService } from "../src/service.js";
 
 describe("TrustSieve receipt attestation", () => {
+  it("derives a stable 32-byte seed from a hosting-platform secret", () => {
+    const first = deriveSigningSeed("render-generated-high-entropy-secret");
+    const second = deriveSigningSeed("render-generated-high-entropy-secret");
+
+    expect(first).toHaveLength(32);
+    expect(second.equals(first)).toBe(true);
+  });
+
   it("verifies an untampered delivery with the deployment key", async () => {
     const delivery = await new TrustSieveService().scan({
       text: "Project Atlas launches September 30.",
