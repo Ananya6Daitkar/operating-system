@@ -95,7 +95,7 @@ curl http://localhost:8787/service-card
 curl http://localhost:8787/.well-known/agent.json
 ```
 
-MCP clients connect to `POST /mcp` using Streamable HTTP and discover two tools: paid `trustsieve_scan` and free `trustsieve_verify_receipt`.
+MCP clients connect to `POST /mcp` using Streamable HTTP and discover two tools: paid `trustsieve_scan` and free `trustsieve_verify_receipt`. Opening `/mcp` in a browser sends GET and returns a human-readable connection card; actual MCP calls use POST.
 
 Direct scan:
 

@@ -129,7 +129,7 @@ export function mcpDiscovery(baseUrl: string) {
   return {
     name: "TrustSieve",
     description: "Untrusted content in. Verifiable facts out.",
-    version: "0.2.0",
+    version: "0.2.1",
     url: `${baseUrl.replace(/\/$/u, "")}/mcp`,
     transport: "streamable-http",
     services: [

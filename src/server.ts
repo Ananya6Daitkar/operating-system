@@ -43,6 +43,14 @@ const server = createServer(async (request, response) => {
     if (request.method === "GET" && request.url === "/health") {
       return send(response, 200, { status: "ok", service: "trustsieve.scan" });
     }
+    if (request.method === "GET" && (request.url === "/" || request.url === "/mcp")) {
+      return send(response, 200, {
+        ...mcpDiscovery(requestBaseUrl(request)),
+        status: "ready",
+        usage: "MCP clients send JSON-RPC requests to this URL with HTTP POST.",
+        browser_discovery: `${requestBaseUrl(request).replace(/\/$/u, "")}/.well-known/agent.json`,
+      });
+    }
     if (request.method === "GET" && request.url === "/service-card") {
       return send(response, 200, SERVICE_CARD);
     }
