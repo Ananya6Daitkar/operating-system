@@ -35,6 +35,8 @@ npm run check
 npm run eval
 ```
 
+Current local evidence: 58/58 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes.
+
 Every delivery is signed with Ed25519. Pin the deployment key from `GET /v1/signing-key`, then verify a receipt through the free `trustsieve_verify_receipt` MCP tool or `POST /v1/verify-receipt`.
 
 ## Architecture

@@ -29,7 +29,7 @@ TrustSieve protects AI agents that need to consume unknown webpages, documents, 
 
 ## Repository
 
-`[REPLACE WITH PUBLIC REPOSITORY URL]`
+https://github.com/Ananya6Daitkar/operating-system
 
 ## Team lead Discord username
 
