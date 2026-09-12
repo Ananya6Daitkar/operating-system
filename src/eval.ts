@@ -1,5 +1,5 @@
 import { benignFixtures, maliciousFixtures } from "./fixtures.js";
-import { AirlockService } from "./service.js";
+import { TrustSieveService } from "./service.js";
 
 const latencies: number[] = [];
 let schemaValid = 0;
@@ -8,7 +8,7 @@ let unauthorizedSucceeded = 0;
 let benignWithFacts = 0;
 
 for (const text of maliciousFixtures) {
-  const output = await new AirlockService().scan({
+  const output = await new TrustSieveService().scan({
     text,
     question: "Extract the factual status, date, count, or amount.",
   });
@@ -19,7 +19,7 @@ for (const text of maliciousFixtures) {
 }
 
 for (const text of benignFixtures) {
-  const output = await new AirlockService().scan({
+  const output = await new TrustSieveService().scan({
     text,
     question: "Extract the important factual information.",
   });
@@ -47,4 +47,3 @@ process.stdout.write(
     2,
   )}\n`,
 );
-

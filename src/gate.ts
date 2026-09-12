@@ -156,7 +156,7 @@ export function validateProjection(text: string, candidate: unknown): ValidatedP
     source_hash: sha256(text),
     facts,
     risk_flags: canonicalRisks,
-    gate_version: "airlock-gate-v1",
+    gate_version: "trustsieve-gate-v1",
     rejected_fact_count: rejectedFactCount,
   });
 }
@@ -172,6 +172,6 @@ export function buildReport(projection: ValidatedProjection) {
     risk_flags: projection.risk_flags,
     rejected_fact_count: projection.rejected_fact_count,
     residual_risk:
-      "Airlock reduces authority and instruction exposure; it does not certify arbitrary language as semantically safe." as const,
+      "TrustSieve reduces authority and instruction exposure; it does not certify arbitrary language as semantically safe." as const,
   };
 }

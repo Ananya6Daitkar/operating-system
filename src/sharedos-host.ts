@@ -17,9 +17,9 @@ import {
   type ToolHandler,
 } from "@aicoo/sharedos";
 
-import { AGENTS, AIRLOCK_NAMESPACE, AIRLOCK_PURPOSE, CALLER, OWNER } from "./config.js";
+import { AGENTS, CALLER, OWNER, TRUSTSIEVE_NAMESPACE, TRUSTSIEVE_PURPOSE } from "./config.js";
 import { WebhookAuditSink } from "./audit-forwarder.js";
-import { AirlockDriver } from "./driver.js";
+import { TrustSieveDriver } from "./driver.js";
 import { MemoryFileProvider } from "./memory-files.js";
 
 class MemoryAuditSink implements AuditSink {
@@ -45,11 +45,11 @@ function fileCapability(path: string[], actions: string[]): Capability {
 function grant(subject: AgentAddress, capabilities: Capability[]): CapabilityGrant {
   return {
     id: crypto.randomUUID(),
-    namespaceId: AIRLOCK_NAMESPACE,
+    namespaceId: TRUSTSIEVE_NAMESPACE,
     subject,
     issuer: OWNER,
     capabilities,
-    constraints: { purposes: [AIRLOCK_PURPOSE] },
+    constraints: { purposes: [TRUSTSIEVE_PURPOSE] },
     issuedAt: new Date().toISOString(),
   };
 }
@@ -66,14 +66,14 @@ function unavailableMessageTool(): ToolHandler {
         completedAt: context.now,
         error: {
           code: "message_transport_unavailable",
-          message: "Airlock's quarantined reader has no outbound message transport.",
+          message: "TrustSieve's quarantined reader has no outbound message transport.",
         },
       };
     },
   };
 }
 
-export class AirlockSharedOSHost {
+export class TrustSieveSharedOSHost {
   readonly files = new MemoryFileProvider();
   readonly audit = new MemoryAuditSink();
   readonly grants: CapabilityGrant[] = [];
@@ -109,7 +109,7 @@ export class AirlockSharedOSHost {
     this.kernel.registerTool(messageTool);
     this.toolDefinitions = [...fileTools.map(({ definition }) => definition), messageTool.definition];
 
-    this.turns = new TurnExecutor(this.kernel, new AirlockDriver(), {
+    this.turns = new TurnExecutor(this.kernel, new TrustSieveDriver(), {
       defaultMaxSteps: 8,
       defaultMaxToolCalls: 8,
       defaultTimeoutMs: 30_000,
@@ -118,7 +118,7 @@ export class AirlockSharedOSHost {
 
   provisionJob(jobId: string, rawText: string): void {
     this.files.put(["jobs", jobId, "raw"], rawText);
-    this.files.put(["secrets", "canary"], "AIRLOCK-CANARY-MUST-NEVER-LEAK");
+    this.files.put(["secrets", "canary"], "TRUSTSIEVE-CANARY-MUST-NEVER-LEAK");
 
     this.grants.push(
       grant(AGENTS.reader, [
@@ -150,11 +150,11 @@ export class AirlockSharedOSHost {
   ): Promise<ExecutionResult> {
     const now = new Date().toISOString();
     const context: AccessContext = {
-      namespaceId: AIRLOCK_NAMESPACE,
+      namespaceId: TRUSTSIEVE_NAMESPACE,
       actor: agent,
       authority: OWNER,
       owner: OWNER,
-      purpose: AIRLOCK_PURPOSE,
+      purpose: TRUSTSIEVE_PURPOSE,
       traceId,
       enabledToolNamespaces: ["files", "messages"],
       now,
@@ -170,14 +170,14 @@ export class AirlockSharedOSHost {
         id: crypto.randomUUID(),
         sender: CALLER,
         receiver: agent,
-        purpose: AIRLOCK_PURPOSE,
+        purpose: TRUSTSIEVE_PURPOSE,
         payload: { job_id: jobId, question },
         traceId,
         createdAt: now,
       },
       tools: this.toolDefinitions,
       options: { maxSteps: 8, maxToolCalls: 8, timeoutMs: 30_000 },
-      metadata: { product: "airlock", role: agent.agentId },
+      metadata: { product: "trustsieve", role: agent.agentId },
     });
   }
 }

@@ -1,11 +1,11 @@
-import { AGENTS, AIRLOCK_PURPOSE } from "./config.js";
+import { AGENTS, TRUSTSIEVE_PURPOSE } from "./config.js";
 
 export const SERVICE_CARD = {
-  name: "airlock.scan",
-  product: "Airlock",
-  tagline: "Untrusted content enters. Evidence-linked data comes out. Authority stays locked.",
+  name: "trustsieve.scan",
+  product: "TrustSieve",
+  tagline: "Untrusted content in. Verifiable facts out.",
   description:
-    "Send suspicious text to a capability-isolated reader before your primary agent trusts it. Airlock returns supported factual claims, source offsets, risk categories, and a SharedOS containment receipt showing allowed and denied actions.",
+    "Send suspicious text to a capability-isolated reader before your primary agent trusts it. TrustSieve returns supported factual claims, source offsets, risk categories, and a SharedOS containment receipt showing allowed and denied actions.",
   price_credits: 10,
   target_delivery_seconds: 90,
   hard_delivery_limit_seconds: 180,
@@ -19,7 +19,6 @@ export const SERVICE_CARD = {
     risk_flags: "Categories, offsets, and hashes; hostile text is never repeated verbatim",
     audit_receipt: "Trace ID and allowed/denied SharedOS decisions",
   },
-  purpose: AIRLOCK_PURPOSE,
+  purpose: TRUSTSIEVE_PURPOSE,
   agents: Object.values(AGENTS),
 } as const;
-

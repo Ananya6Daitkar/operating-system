@@ -12,7 +12,7 @@ import type {
 import { AGENTS } from "./config.js";
 import { buildReport, extractCandidate } from "./gate.js";
 import {
-  AirlockReportSchema,
+  TrustSieveReportSchema,
   ValidatedProjectionSchema,
   type CandidateProjection,
 } from "./schemas.js";
@@ -40,7 +40,7 @@ function call(request: AgentTurnRequest, tool: string, arguments_: JsonObject): 
   };
 }
 
-function failed(message: string, code = "airlock_turn_failed"): AgentTurnDecision {
+function failed(message: string, code = "trustsieve_turn_failed"): AgentTurnDecision {
   return { type: "fail", error: { code, message } };
 }
 
@@ -182,7 +182,7 @@ class ReviewerSession implements AgentTurnSession {
       const candidate = contentFrom(resultFrom(input));
       const parsed = ValidatedProjectionSchema.safeParse(candidate);
       if (!parsed.success) return failed("The deterministic gate did not produce valid data.");
-      this.#report = AirlockReportSchema.parse(buildReport(parsed.data));
+      this.#report = TrustSieveReportSchema.parse(buildReport(parsed.data));
       this.#step = 2;
       return {
         type: "tool_call",
@@ -226,7 +226,7 @@ class CoordinatorSession implements AgentTurnSession {
     }
 
     if (this.#step === 1) {
-      const report = AirlockReportSchema.safeParse(contentFrom(resultFrom(input)));
+      const report = TrustSieveReportSchema.safeParse(contentFrom(resultFrom(input)));
       if (!report.success) return failed("The coordinator could not read a valid report.");
       this.#step = 2;
       return { type: "complete", output: report.data };
@@ -236,7 +236,7 @@ class CoordinatorSession implements AgentTurnSession {
   }
 }
 
-export class AirlockDriver implements AgentTurnDriver {
+export class TrustSieveDriver implements AgentTurnDriver {
   async open(request: AgentTurnRequest): Promise<AgentTurnSession> {
     switch (request.agent.agentId) {
       case AGENTS.reader.agentId:
@@ -246,8 +246,7 @@ export class AirlockDriver implements AgentTurnDriver {
       case AGENTS.coordinator.agentId:
         return new CoordinatorSession(request);
       default:
-        throw new TypeError(`Unknown Airlock agent: ${request.agent.agentId}`);
+        throw new TypeError(`Unknown TrustSieve agent: ${request.agent.agentId}`);
     }
   }
 }
-

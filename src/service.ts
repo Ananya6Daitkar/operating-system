@@ -1,30 +1,30 @@
 import type { AuditEvent, ExecutionResult } from "@aicoo/sharedos";
 
-import { AGENTS, AIRLOCK_PURPOSE } from "./config.js";
+import { AGENTS, TRUSTSIEVE_PURPOSE } from "./config.js";
 import { validateProjection } from "./gate.js";
 import {
-  AirlockReportSchema,
-  AirlockScanInputSchema,
-  AirlockScanOutputSchema,
-  type AirlockScanInput,
-  type AirlockScanOutput,
+  TrustSieveReportSchema,
+  TrustSieveScanInputSchema,
+  TrustSieveScanOutputSchema,
+  type TrustSieveScanInput,
+  type TrustSieveScanOutput,
 } from "./schemas.js";
-import { AirlockSharedOSHost } from "./sharedos-host.js";
+import { TrustSieveSharedOSHost } from "./sharedos-host.js";
 
-export class AirlockServiceError extends Error {
+export class TrustSieveServiceError extends Error {
   constructor(
     message: string,
     readonly code: string,
     readonly details?: unknown,
   ) {
     super(message);
-    this.name = "AirlockServiceError";
+    this.name = "TrustSieveServiceError";
   }
 }
 
 function outputFrom(result: ExecutionResult, role: string): unknown {
   if (result.status !== "succeeded") {
-    throw new AirlockServiceError(`${role} turn did not succeed.`, `airlock_${role}_failed`, result);
+    throw new TrustSieveServiceError(`${role} turn did not succeed.`, `trustsieve_${role}_failed`, result);
   }
   return result.output;
 }
@@ -39,15 +39,15 @@ function deniedAttempts(events: AuditEvent[]) {
     }));
 }
 
-export class AirlockService {
-  readonly #hostFactory: () => AirlockSharedOSHost;
+export class TrustSieveService {
+  readonly #hostFactory: () => TrustSieveSharedOSHost;
 
-  constructor(hostFactory: () => AirlockSharedOSHost = () => new AirlockSharedOSHost()) {
+  constructor(hostFactory: () => TrustSieveSharedOSHost = () => new TrustSieveSharedOSHost()) {
     this.#hostFactory = hostFactory;
   }
 
-  async scan(candidate: AirlockScanInput): Promise<AirlockScanOutput> {
-    const input = AirlockScanInputSchema.parse(candidate);
+  async scan(candidate: TrustSieveScanInput): Promise<TrustSieveScanOutput> {
+    const input = TrustSieveScanInputSchema.parse(candidate);
     const startedAt = Date.now();
     const jobId = crypto.randomUUID();
     const traceId = crypto.randomUUID();
@@ -73,16 +73,16 @@ export class AirlockService {
       input.question,
       traceId,
     );
-    const report = AirlockReportSchema.parse(outputFrom(coordinator, "coordinator"));
+    const report = TrustSieveReportSchema.parse(outputFrom(coordinator, "coordinator"));
     const events = host.eventsForTrace(traceId);
     const toolEvents = events.filter((event) => event.type === "tool.invoked");
 
-    return AirlockScanOutputSchema.parse({
+    return TrustSieveScanOutputSchema.parse({
       ...report,
-      service: "airlock.scan",
+      service: "trustsieve.scan",
       price_credits: 10,
       job_id: jobId,
-      purpose: AIRLOCK_PURPOSE,
+      purpose: TRUSTSIEVE_PURPOSE,
       audit_receipt: {
         trace_id: traceId,
         allowed_calls: toolEvents.filter((event) => event.outcome === "succeeded").length,

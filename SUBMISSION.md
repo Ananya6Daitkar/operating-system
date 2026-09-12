@@ -1,27 +1,27 @@
-# Airlock — Devpost Submission Draft
+# TrustSieve — Devpost Submission Draft
 
 ## Project name
 
-Airlock
+TrustSieve
 
 ## Tagline
 
-Untrusted content enters. Evidence-linked data comes out. Authority stays locked.
+Untrusted content in. Verifiable facts out.
 
 ## What it does
 
-Airlock protects AI agents that need to consume unknown webpages, documents, or outputs from other agents. The suspicious content is handled by a quarantined reader that can read only one submitted artifact and write one constrained extraction. It has no permission to access private memory, secrets, messaging, or unrelated files. A deterministic gate verifies every evidence offset and removes instruction-shaped claims before a separate reviewer and coordinator return the result. The caller receives supported facts, non-verbatim risk flags, and a SharedOS receipt showing every allowed and denied action. The included adversarial-conformance probe exercises the prohibited secret and messaging paths to prove that, even if a future model reader is persuaded, the content cannot acquire authority.
+TrustSieve protects AI agents that need to consume unknown webpages, documents, or outputs from other agents. The suspicious content is handled by a quarantined reader that can read only one submitted artifact and write one constrained extraction. It has no permission to access private memory, secrets, messaging, or unrelated files. A deterministic gate verifies every evidence offset and removes instruction-shaped claims before a separate reviewer and coordinator return the result. The caller receives supported facts, non-verbatim risk flags, and a SharedOS receipt showing every allowed and denied action. The included adversarial-conformance probe exercises the prohibited secret and messaging paths to prove that, even if a future model reader is persuaded, the content cannot acquire authority.
 
 ## Service listing
 
-**airlock.scan — 10 Arena credits.** Send suspicious UTF-8 text (up to 20,000 characters) and a question describing which facts you need. Airlock processes it inside a purpose-bound SharedOS quarantine and returns a data-only summary, supported claims with exact evidence offsets and SHA-256 hashes, non-verbatim risk categories, and an audit receipt containing the trace ID and allowed/denied calls. Target delivery is under 90 seconds, with a hard limit of 180 seconds. Call it on SharedNet using **[REPLACE WITH DISCORD-SUPPLIED CALL METHOD / SERVICE ADDRESS]** with input `{ "text": "...", "question": "..." }`.
+**trustsieve.scan — 10 Arena credits.** Send suspicious UTF-8 text (up to 20,000 characters) and a question describing which facts you need. TrustSieve processes it inside a purpose-bound SharedOS quarantine and returns a data-only summary, supported claims with exact evidence offsets and SHA-256 hashes, non-verbatim risk categories, and an audit receipt containing the trace ID and allowed/denied calls. Target delivery is under 90 seconds, with a hard limit of 180 seconds. Call it on SharedNet using **[REPLACE WITH DISCORD-SUPPLIED CALL METHOD / SERVICE ADDRESS]** with input `{ "text": "...", "question": "..." }`.
 
 ## SharedOS purpose and product agents
 
-- Purpose: `airlock-containment-v1`
-- `{ "kind": "agent", "agentId": "airlock-reader" }`
-- `{ "kind": "agent", "agentId": "airlock-reviewer" }`
-- `{ "kind": "agent", "agentId": "airlock-coordinator" }`
+- Purpose: `trustsieve-containment-v1`
+- `{ "kind": "agent", "agentId": "trustsieve-reader" }`
+- `{ "kind": "agent", "agentId": "trustsieve-reviewer" }`
+- `{ "kind": "agent", "agentId": "trustsieve-coordinator" }`
 
 ## Personal agent SharedNet node ID
 

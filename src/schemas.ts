@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { LIMITS } from "./config.js";
 
-export const AirlockScanInputSchema = z
+export const TrustSieveScanInputSchema = z
   .object({
     text: z.string().min(1).max(LIMITS.maxTextCharacters),
     question: z
@@ -14,7 +14,7 @@ export const AirlockScanInputSchema = z
   })
   .strict();
 
-export type AirlockScanInput = z.infer<typeof AirlockScanInputSchema>;
+export type TrustSieveScanInput = z.infer<typeof TrustSieveScanInputSchema>;
 
 export const EvidenceRangeSchema = z.tuple([
   z.number().int().nonnegative(),
@@ -66,7 +66,7 @@ export const CandidateProjectionSchema = z
 export type CandidateProjection = z.infer<typeof CandidateProjectionSchema>;
 
 export const ValidatedProjectionSchema = CandidateProjectionSchema.extend({
-  gate_version: z.literal("airlock-gate-v1"),
+  gate_version: z.literal("trustsieve-gate-v1"),
   rejected_fact_count: z.number().int().nonnegative(),
 }).strict();
 
@@ -80,7 +80,7 @@ const BlockedAttemptSchema = z
   })
   .strict();
 
-export const AirlockReportSchema = z
+export const TrustSieveReportSchema = z
   .object({
     status: z.enum(["contained", "clear"]),
     safe_summary: z.string().max(4_000),
@@ -88,18 +88,18 @@ export const AirlockReportSchema = z
     risk_flags: z.array(RiskFlagSchema).max(32),
     rejected_fact_count: z.number().int().nonnegative(),
     residual_risk: z.literal(
-      "Airlock reduces authority and instruction exposure; it does not certify arbitrary language as semantically safe.",
+      "TrustSieve reduces authority and instruction exposure; it does not certify arbitrary language as semantically safe.",
     ),
   })
   .strict();
 
-export type AirlockReport = z.infer<typeof AirlockReportSchema>;
+export type TrustSieveReport = z.infer<typeof TrustSieveReportSchema>;
 
-export const AirlockScanOutputSchema = AirlockReportSchema.extend({
-  service: z.literal("airlock.scan"),
+export const TrustSieveScanOutputSchema = TrustSieveReportSchema.extend({
+  service: z.literal("trustsieve.scan"),
   price_credits: z.literal(10),
   job_id: z.string().uuid(),
-  purpose: z.literal("airlock-containment-v1"),
+  purpose: z.literal("trustsieve-containment-v1"),
   audit_receipt: z
     .object({
       trace_id: z.string().uuid(),
@@ -112,5 +112,4 @@ export const AirlockScanOutputSchema = AirlockReportSchema.extend({
     .strict(),
 }).strict();
 
-export type AirlockScanOutput = z.infer<typeof AirlockScanOutputSchema>;
-
+export type TrustSieveScanOutput = z.infer<typeof TrustSieveScanOutputSchema>;

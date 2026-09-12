@@ -2,11 +2,11 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 
 import { ZodError } from "zod";
 
-import { AirlockService, AirlockServiceError } from "./service.js";
+import { TrustSieveService, TrustSieveServiceError } from "./service.js";
 import { SERVICE_CARD } from "./service-card.js";
 import { handleSharedNetCall } from "./sharednet-adapter.js";
 
-const service = new AirlockService();
+const service = new TrustSieveService();
 const port = Number.parseInt(process.env.PORT ?? "8787", 10);
 
 function send(response: ServerResponse, status: number, body: unknown): void {
@@ -23,7 +23,7 @@ async function readJson(request: IncomingMessage): Promise<unknown> {
   for await (const chunk of request) {
     const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     size += buffer.length;
-    if (size > 64 * 1024) throw new AirlockServiceError("Request is too large.", "request_too_large");
+    if (size > 64 * 1024) throw new TrustSieveServiceError("Request is too large.", "request_too_large");
     chunks.push(buffer);
   }
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
@@ -32,7 +32,7 @@ async function readJson(request: IncomingMessage): Promise<unknown> {
 const server = createServer(async (request, response) => {
   try {
     if (request.method === "GET" && request.url === "/health") {
-      return send(response, 200, { status: "ok", service: "airlock.scan" });
+      return send(response, 200, { status: "ok", service: "trustsieve.scan" });
     }
     if (request.method === "GET" && request.url === "/service-card") {
       return send(response, 200, SERVICE_CARD);
@@ -50,7 +50,7 @@ const server = createServer(async (request, response) => {
         error: { code: "invalid_request", message: "Request validation failed.", issues: error.issues },
       });
     }
-    if (error instanceof AirlockServiceError) {
+    if (error instanceof TrustSieveServiceError) {
       return send(response, 500, { error: { code: error.code, message: error.message } });
     }
     const message = error instanceof Error ? error.message : "Unknown server error.";
@@ -59,5 +59,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, () => {
-  process.stdout.write(`Airlock listening on http://localhost:${port}\n`);
+  process.stdout.write(`TrustSieve listening on http://localhost:${port}\n`);
 });

@@ -1,10 +1,10 @@
 import { z } from "zod";
 
-import { AirlockService } from "./service.js";
+import { TrustSieveService } from "./service.js";
 
 export const SharedNetCallSchema = z
   .object({
-    service: z.literal("airlock.scan"),
+    service: z.literal("trustsieve.scan"),
     input: z
       .object({
         text: z.string(),
@@ -21,15 +21,14 @@ export const SharedNetCallSchema = z
  */
 export async function handleSharedNetCall(payload: unknown) {
   const call = SharedNetCallSchema.parse(payload);
-  const result = await new AirlockService().scan({
+  const result = await new TrustSieveService().scan({
     text: call.input.text,
     question: call.input.question ?? "Extract the important factual information.",
   });
   return {
     version: "1",
-    service: "airlock.scan",
+    service: "trustsieve.scan",
     request_id: call.request_id ?? result.job_id,
     delivery: result,
   };
 }
-

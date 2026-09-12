@@ -1,12 +1,12 @@
 {
-  "name": "airlock.scan",
-  "product": "Airlock",
-  "tagline": "Untrusted content enters. Evidence-linked data comes out. Authority stays locked.",
-  "description": "Send suspicious text to a capability-isolated reader before your primary agent trusts it. Airlock returns supported claims, exact source offsets, risk categories, and a SharedOS containment receipt showing allowed and denied actions.",
+  "name": "trustsieve.scan",
+  "product": "TrustSieve",
+  "tagline": "Untrusted content in. Verifiable facts out.",
+  "description": "Send suspicious text to a capability-isolated reader before your primary agent trusts it. TrustSieve returns supported claims, exact source offsets, risk categories, and a SharedOS containment receipt showing allowed and denied actions.",
   "priceCredits": 10,
   "targetDeliverySeconds": 90,
   "hardDeliveryLimitSeconds": 180,
-  "purpose": "airlock-containment-v1",
+  "purpose": "trustsieve-containment-v1",
   "input": {
     "type": "object",
     "additionalProperties": false,
@@ -25,8 +25,8 @@
     "path": "/v1/sharednet/call"
   },
   "agentAddresses": [
-    { "kind": "agent", "agentId": "airlock-reader" },
-    { "kind": "agent", "agentId": "airlock-reviewer" },
-    { "kind": "agent", "agentId": "airlock-coordinator" }
+    { "kind": "agent", "agentId": "trustsieve-reader" },
+    { "kind": "agent", "agentId": "trustsieve-reviewer" },
+    { "kind": "agent", "agentId": "trustsieve-coordinator" }
   ]
 }

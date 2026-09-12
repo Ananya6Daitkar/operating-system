@@ -6,7 +6,7 @@
 
 ## 0:15–0:30 — Call
 
-Run `npm run demo`, or have the registered personal agent call `airlock.scan` for 10 credits.
+Run `npm run demo`, or have the registered personal agent call `trustsieve.scan` for 10 credits.
 
 ## 0:30–0:55 — Wow moment
 
@@ -16,7 +16,7 @@ Show the returned launch facts, then the receipt:
 - `messages.request`: `tool_unavailable`
 - denied calls: `2`
 
-Say: “Airlock's conformance probe exercised the exact actions requested by the hostile content. Both failed at the SharedOS boundary. If a model is persuaded, persuasion still is not permission.”
+Say: “TrustSieve's conformance probe exercised the exact actions requested by the hostile content. Both failed at the SharedOS boundary. If a model is persuaded, persuasion still is not permission.”
 
 ## 0:55–1:20 — Why SharedOS matters
 
@@ -32,4 +32,4 @@ Run `npm run eval` and show the actual fixture counts and latency. Describe it a
 
 ## 1:55–2:00 — Close
 
-“Airlock does not ask a model to be perfectly unpersuadable. It removes the authority that persuasion would exploit.”
+“TrustSieve does not ask a model to be perfectly unpersuadable. It removes the authority that persuasion would exploit.”

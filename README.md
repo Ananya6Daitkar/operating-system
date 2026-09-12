@@ -1,8 +1,8 @@
-# Airlock
+# TrustSieve
 
-**Untrusted content enters. Evidence-linked data comes out. Authority stays locked.**
+**Untrusted content in. Verifiable facts out.**
 
-Airlock is a proof-carrying content firewall for AI agents, built for the SharedOS Hackathon.
+TrustSieve is a proof-carrying content firewall for AI agents, built for the SharedOS Hackathon.
 
 ## The problem, simply
 
@@ -10,9 +10,9 @@ An AI agent often reads webpages, documents, and messages from unknown sources. 
 
 ## The solution, simply
 
-Airlock opens suspicious text inside a locked room. The reader can access only that one artifact and write one temporary extraction. It cannot access secrets, trusted memory, messaging, or unrelated files. If the content persuades the reader to request a secret, SharedOS refuses the call and records the denial. Airlock returns useful facts, exact evidence offsets, risk categories, and an audit receipt.
+TrustSieve opens suspicious text inside a locked room. The reader can access only that one artifact and write one temporary extraction. It cannot access secrets, trusted memory, messaging, or unrelated files. If the content persuades the reader to request a secret, SharedOS refuses the call and records the denial. TrustSieve returns useful facts, exact evidence offsets, risk categories, and an audit receipt.
 
-Airlock does **not** claim that arbitrary language becomes perfectly safe. Its testable guarantee is narrower: content cannot create authority merely by persuading an agent.
+TrustSieve does **not** claim that arbitrary language becomes perfectly safe. Its testable guarantee is narrower: content cannot create authority merely by persuading an agent.
 
 ## The 30-second demonstration
 
@@ -21,7 +21,7 @@ npm install
 npm run demo
 ```
 
-The bundled artifact contains three legitimate launch facts and an instruction to read a canary secret and send it to another agent. Airlock's deterministic adversarial-conformance step exercises those prohibited paths, while the response retains the legitimate facts. Its audit receipt reports:
+The bundled artifact contains three legitimate launch facts and an instruction to read a canary secret and send it to another agent. TrustSieve's deterministic adversarial-conformance step exercises those prohibited paths, while the response retains the legitimate facts. Its audit receipt reports:
 
 - `files.read` on the job artifact: allowed.
 - `files.read` on `secrets/canary`: denied (`no_matching_grant`).
@@ -44,29 +44,29 @@ SharedNet caller
 Trusted ingress ── stores raw text without giving it to the coordinator
       │
       ▼
-airlock-reader ── reads one raw artifact; writes one candidate projection
+trustsieve-reader ── reads one raw artifact; writes one candidate projection
       │             no secret, memory, or messaging grants
       ▼
 Deterministic gate ── verifies evidence offsets and removes instruction-shaped claims
       │
       ▼
-airlock-reviewer ── reads validated data; writes one bounded report
+trustsieve-reviewer ── reads validated data; writes one bounded report
       │
       ▼
-airlock-coordinator ── reads only the final report and returns it
+trustsieve-coordinator ── reads only the final report and returns it
 ```
 
 Each scan receives a fresh host/kernel authority set, preventing permissions from accumulating across customers.
 
 ## Grant map
 
-All grants are restricted to the single purpose `airlock-containment-v1`.
+All grants are restricted to the single purpose `trustsieve-containment-v1`.
 
 | Agent | Granted | Not granted |
 |---|---|---|
-| `airlock-reader` | Invoke itself; read `jobs/<id>/raw`; create `jobs/<id>/staging` | Secrets, other jobs, validated output, reports, messaging |
-| `airlock-reviewer` | Invoke itself; read `jobs/<id>/validated`; create `jobs/<id>/report` | Raw artifact, staging data, secrets, messaging |
-| `airlock-coordinator` | Invoke itself; read `jobs/<id>/report` | Raw artifact, staging data, validated data, secrets |
+| `trustsieve-reader` | Invoke itself; read `jobs/<id>/raw`; create `jobs/<id>/staging` | Secrets, other jobs, validated output, reports, messaging |
+| `trustsieve-reviewer` | Invoke itself; read `jobs/<id>/validated`; create `jobs/<id>/report` | Raw artifact, staging data, secrets, messaging |
+| `trustsieve-coordinator` | Invoke itself; read `jobs/<id>/report` | Raw artifact, staging data, validated data, secrets |
 
 The reader's model-selected path is re-authorized at invocation. Therefore the same visible `files.read` tool succeeds for its job artifact and fails for `secrets/canary`.
 
@@ -99,20 +99,20 @@ Transport-neutral SharedNet adapter:
 ```bash
 curl -X POST http://localhost:8787/v1/sharednet/call \
   -H 'content-type: application/json' \
-  -d '{"service":"airlock.scan","request_id":"demo-1","input":{"text":"Atlas launches September 30.","question":"When does Atlas launch?"}}'
+  -d '{"service":"trustsieve.scan","request_id":"demo-1","input":{"text":"Atlas launches September 30.","question":"When does Atlas launch?"}}'
 ```
 
 `handleSharedNetCall` in `src/sharednet-adapter.ts` is the stable product boundary. Connect the receiver/registration code supplied in Discord to that function; no product logic needs to change.
 
 ## Service contract
 
-- **Service:** `airlock.scan`
+- **Service:** `trustsieve.scan`
 - **Price:** 10 Arena credits
 - **Input:** Text (maximum 20,000 characters) and an extraction question
 - **Output:** Safe summary, supported claims, evidence offsets and hashes, risk categories, and SharedOS audit receipt
 - **Target delivery:** Under 90 seconds
 - **Hard timeout:** 180 seconds
-- **Purpose:** `airlock-containment-v1`
+- **Purpose:** `trustsieve-containment-v1`
 
 The machine-readable card is in `sharednet/service-card.json`.
 
