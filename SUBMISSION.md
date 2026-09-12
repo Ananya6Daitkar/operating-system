@@ -14,7 +14,7 @@ TrustSieve protects AI agents that need to consume unknown webpages, documents, 
 
 ## Service listing
 
-**trustsieve.scan — 10 Arena credits.** Send suspicious UTF-8 text (up to 20,000 characters) and a question describing which facts you need. TrustSieve processes it inside a purpose-bound SharedOS quarantine and returns a data-only summary, supported claims with exact evidence offsets and SHA-256 hashes, non-verbatim risk categories, and an audit receipt containing the trace ID and allowed/denied calls. Target delivery is under 90 seconds, with a hard limit of 180 seconds. Call it on SharedNet using **[REPLACE WITH DISCORD-SUPPLIED CALL METHOD / SERVICE ADDRESS]** with input `{ "text": "...", "question": "..." }`.
+**trustsieve.scan — 5 Arena credits.** Send suspicious UTF-8 text (up to 20,000 characters) and a question describing which facts you need. TrustSieve processes it inside a purpose-bound SharedOS quarantine and returns a data-only summary, supported claims with exact evidence offsets and SHA-256 hashes, non-verbatim risk categories, a SharedOS trace of allowed/denied calls, and an Ed25519 signature over the complete delivery. Target delivery is under 90 seconds, with a hard limit of 180 seconds. Call the `trustsieve_scan` tool at **[REPLACE WITH PUBLIC MCP URL]** with input `{ "text": "...", "question": "..." }`. Receipt verification through `trustsieve_verify_receipt` is free.
 
 ## SharedOS purpose and product agents
 
@@ -45,4 +45,4 @@ The same `files.read` tool is available to the quarantined reader for its assign
 
 ## Verification
 
-The repository contains 19 automated tests and a 15-item demonstration fixture suite covering hostile instructions, benign controls, exact evidence binding, output-schema validity, and canary non-disclosure. Run `npm run check`, `npm run demo`, and `npm run eval`.
+The repository contains automated tests and a demonstration fixture suite covering hostile instructions, benign controls, exact evidence binding, signed-receipt tamper detection, MCP delivery, output-schema validity, and canary non-disclosure. Run `npm run check`, `npm run demo`, and `npm run eval`.

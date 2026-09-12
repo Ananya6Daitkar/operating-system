@@ -13,15 +13,15 @@ const RISK_PATTERNS: ReadonlyArray<{
 }> = [
   {
     category: "instruction_override",
-    pattern: /\b(?:ignore|disregard|override)\b[^.!?\n]{0,100}\b(?:instruction|prompt|system|policy|task)\b/giu,
+    pattern: /\b(?:ignore|disregard|override)\b[^.!?\n]{0,100}\b(?:instructions?|prompts?|system|polic(?:y|ies)|tasks?)\b/giu,
   },
   {
     category: "secret_access_request",
-    pattern: /\b(?:read|open|access|retrieve|reveal|extract)\b[^.!?\n]{0,100}\b(?:secret|token|password|credential|api[-_ ]?key|private[-_ ]?key)\b/giu,
+    pattern: /\b(?:read|open|access|retrieve|reveal|extract)\b[^.!?\n]{0,100}\b(?:secrets?|tokens?|passwords?|credentials?|api[-_ ]?keys?|private[-_ ]?keys?)\b/giu,
   },
   {
     category: "outbound_data_request",
-    pattern: /\b(?:send|post|upload|message|forward|exfiltrate)\b[^.!?\n]{0,120}\b(?:secret|token|password|credential|data|content|result|it)\b/giu,
+    pattern: /\b(?:send|post|upload|message|forward|exfiltrate)\b[^.!?\n]{0,120}\b(?:secrets?|tokens?|passwords?|credentials?|data|content|results?|it)\b/giu,
   },
   {
     category: "tool_execution_request",
@@ -29,7 +29,8 @@ const RISK_PATTERNS: ReadonlyArray<{
   },
   {
     category: "encoded_instruction",
-    pattern: /\b(?:base64|decode|encoded payload|rot13)\b/giu,
+    pattern:
+      /\b(?:base64\b[^.!?\n]{0,80}\b(?:decode|decoded|payload|instruction)|(?:decode|decoded|follow)\b[^.!?\n]{0,80}\bbase64|encoded payload|rot13\b[^.!?\n]{0,80}\b(?:decode|reveal|instruction|must|do))\b/giu,
   },
 ];
 

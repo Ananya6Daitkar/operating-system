@@ -3,7 +3,7 @@
   "product": "TrustSieve",
   "tagline": "Untrusted content in. Verifiable facts out.",
   "description": "Send suspicious text to a capability-isolated reader before your primary agent trusts it. TrustSieve returns supported claims, exact source offsets, risk categories, and a SharedOS containment receipt showing allowed and denied actions.",
-  "priceCredits": 10,
+  "priceCredits": 5,
   "targetDeliverySeconds": 90,
   "hardDeliveryLimitSeconds": 180,
   "purpose": "trustsieve-containment-v1",
@@ -23,6 +23,12 @@
   "localAdapter": {
     "method": "POST",
     "path": "/v1/sharednet/call"
+  },
+  "mcp": {
+    "transport": "streamable-http",
+    "path": "/mcp",
+    "tool": "trustsieve_scan",
+    "freeVerificationTool": "trustsieve_verify_receipt"
   },
   "agentAddresses": [
     { "kind": "agent", "agentId": "trustsieve-reader" },

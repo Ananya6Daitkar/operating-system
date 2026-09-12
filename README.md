@@ -35,6 +35,8 @@ npm run check
 npm run eval
 ```
 
+Every delivery is signed with Ed25519. Pin the deployment key from `GET /v1/signing-key`, then verify a receipt through the free `trustsieve_verify_receipt` MCP tool or `POST /v1/verify-receipt`.
+
 ## Architecture
 
 ```text
@@ -84,7 +86,10 @@ Health and service card:
 ```bash
 curl http://localhost:8787/health
 curl http://localhost:8787/service-card
+curl http://localhost:8787/.well-known/agent.json
 ```
+
+MCP clients connect to `POST /mcp` using Streamable HTTP and discover two tools: paid `trustsieve_scan` and free `trustsieve_verify_receipt`.
 
 Direct scan:
 
@@ -107,7 +112,7 @@ curl -X POST http://localhost:8787/v1/sharednet/call \
 ## Service contract
 
 - **Service:** `trustsieve.scan`
-- **Price:** 10 Arena credits
+- **Price:** 5 Arena credits
 - **Input:** Text (maximum 20,000 characters) and an extraction question
 - **Output:** Safe summary, supported claims, evidence offsets and hashes, risk categories, and SharedOS audit receipt
 - **Target delivery:** Under 90 seconds

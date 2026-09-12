@@ -97,9 +97,10 @@ export type TrustSieveReport = z.infer<typeof TrustSieveReportSchema>;
 
 export const TrustSieveScanOutputSchema = TrustSieveReportSchema.extend({
   service: z.literal("trustsieve.scan"),
-  price_credits: z.literal(10),
+  price_credits: z.literal(5),
   job_id: z.string().uuid(),
   purpose: z.literal("trustsieve-containment-v1"),
+  source_sha256: z.string().regex(/^[a-f0-9]{64}$/),
   audit_receipt: z
     .object({
       trace_id: z.string().uuid(),
@@ -108,6 +109,16 @@ export const TrustSieveScanOutputSchema = TrustSieveReportSchema.extend({
       blocked_attempts: z.array(BlockedAttemptSchema),
       elapsed_ms: z.number().int().nonnegative(),
       agent_addresses: z.array(z.string()),
+    })
+    .strict(),
+  attestation: z
+    .object({
+      algorithm: z.literal("Ed25519"),
+      key_id: z.string().startsWith("sha256:"),
+      public_key_spki_b64: z.string().min(1),
+      payload_sha256: z.string().regex(/^[a-f0-9]{64}$/),
+      signature_b64: z.string().min(1),
+      ephemeral_key: z.boolean(),
     })
     .strict(),
 }).strict();

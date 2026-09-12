@@ -1,7 +1,8 @@
 import type { AuditEvent, ExecutionResult } from "@aicoo/sharedos";
 
+import { attestReceipt } from "./attestation.js";
 import { AGENTS, TRUSTSIEVE_PURPOSE } from "./config.js";
-import { validateProjection } from "./gate.js";
+import { sha256, validateProjection } from "./gate.js";
 import {
   TrustSieveReportSchema,
   TrustSieveScanInputSchema,
@@ -77,12 +78,13 @@ export class TrustSieveService {
     const events = host.eventsForTrace(traceId);
     const toolEvents = events.filter((event) => event.type === "tool.invoked");
 
-    return TrustSieveScanOutputSchema.parse({
+    const delivery = {
       ...report,
       service: "trustsieve.scan",
-      price_credits: 10,
+      price_credits: 5,
       job_id: jobId,
       purpose: TRUSTSIEVE_PURPOSE,
+      source_sha256: sha256(input.text),
       audit_receipt: {
         trace_id: traceId,
         allowed_calls: toolEvents.filter((event) => event.outcome === "succeeded").length,
@@ -91,6 +93,7 @@ export class TrustSieveService {
         elapsed_ms: Date.now() - startedAt,
         agent_addresses: Object.values(AGENTS).map(({ agentId }) => `agent:${agentId}`),
       },
-    });
+    } as const;
+    return TrustSieveScanOutputSchema.parse({ ...delivery, attestation: attestReceipt(delivery) });
   }
 }

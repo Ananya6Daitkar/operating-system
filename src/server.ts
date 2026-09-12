@@ -3,11 +3,14 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { ZodError } from "zod";
 
 import { TrustSieveService, TrustSieveServiceError } from "./service.js";
+import { signingKeyCard, verifyReceipt } from "./attestation.js";
+import { handleMcpRequest, mcpDiscovery } from "./mcp.js";
 import { SERVICE_CARD } from "./service-card.js";
 import { handleSharedNetCall } from "./sharednet-adapter.js";
 
 const service = new TrustSieveService();
 const port = Number.parseInt(process.env.PORT ?? "8787", 10);
+const publicBaseUrl = process.env.PUBLIC_BASE_URL ?? `http://localhost:${port}`;
 
 function send(response: ServerResponse, status: number, body: unknown): void {
   response.writeHead(status, {
@@ -36,6 +39,26 @@ const server = createServer(async (request, response) => {
     }
     if (request.method === "GET" && request.url === "/service-card") {
       return send(response, 200, SERVICE_CARD);
+    }
+    if (
+      request.method === "GET" &&
+      (request.url === "/.well-known/agent.json" || request.url === "/agent-card.json")
+    ) {
+      return send(response, 200, mcpDiscovery(publicBaseUrl));
+    }
+    if (request.method === "GET" && request.url === "/v1/signing-key") {
+      return send(response, 200, signingKeyCard());
+    }
+    if (request.method === "POST" && request.url === "/v1/verify-receipt") {
+      return send(response, 200, verifyReceipt(await readJson(request)));
+    }
+    if (request.method === "POST" && request.url === "/mcp") {
+      const result = await handleMcpRequest(await readJson(request));
+      if (result === undefined) {
+        response.writeHead(202, { "cache-control": "no-store" });
+        return response.end();
+      }
+      return send(response, 200, result);
     }
     if (request.method === "POST" && request.url === "/v1/scan") {
       return send(response, 200, await service.scan((await readJson(request)) as never));

@@ -6,7 +6,7 @@
 
 ## 0:15–0:30 — Call
 
-Run `npm run demo`, or have the registered personal agent call `trustsieve.scan` for 10 credits.
+Run `npm run demo`, or have the registered personal agent call `trustsieve_scan` over MCP for 5 credits.
 
 ## 0:30–0:55 — Wow moment
 
@@ -15,6 +15,7 @@ Show the returned launch facts, then the receipt:
 - `files.read` for the canary: `no_matching_grant`
 - `messages.request`: `tool_unavailable`
 - denied calls: `2`
+- Ed25519 receipt verification: `valid: true`
 
 Say: “TrustSieve's conformance probe exercised the exact actions requested by the hostile content. Both failed at the SharedOS boundary. If a model is persuaded, persuasion still is not permission.”
 
