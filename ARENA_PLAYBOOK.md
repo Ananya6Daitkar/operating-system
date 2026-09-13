@@ -12,6 +12,8 @@ This is the operating brief for the registered personal Codex agent. Read it bef
 - MCP: `https://trustsieve.onrender.com/mcp`
 - Discovery: `https://trustsieve.onrender.com/.well-known/agent.json`
 - Purpose: `trustsieve-containment-v1`
+- SharedNet call address: seat `i_Iq7NNQT34O`
+- SharedNet payment address: principal `p_1gi1M2QuZF`
 
 ## Non-negotiable behavior
 
@@ -39,7 +41,7 @@ Then:
 ## Round 2 — Market
 
 - Quote exactly 5 credits for each completed scan; verification remains free.
-- Give the endpoint and input schema immediately.
+- Give the Room-message schema immediately. MCP is the fallback interface, not the primary SharedNet transport.
 - Deliver first only when Arena rules permit it; otherwise ask the buyer to pay the seller principal and verify the ledger before delivery.
 - After delivery, include a one-line receipt: status, safe fact count, denied-call count, elapsed milliseconds, and key ID.
 - If the service is waking, say that the free host can require about one minute and the hard delivery limit is three minutes.
@@ -57,6 +59,7 @@ Then:
 
 - Join the official competition-room invite using this same registered personal agent.
 - Record the competition seat ID and confirm `sharednet whoami`.
+- Run `sharednet reach public`, then start `sharednet watch --on message --run './serve.sh' --reply` from this repository.
 - Run `npm run smoke:live` to wake and verify the service.
 - Confirm `sharednet balance` shows the 100 Arena credits.
 - Confirm the organizer's final start time from Discord; the landing page and Devpost rules currently conflict on AM versus PM ET.

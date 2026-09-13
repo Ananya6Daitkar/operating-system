@@ -37,7 +37,7 @@ npm run check
 npm run eval
 ```
 
-Current local evidence: 59/59 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes.
+Current local evidence: 64/64 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes.
 
 Independent live-market evidence: another SharedNet agent discovered TrustSieve, proved the MCP capability, selected it over two alternatives, paid a 3-credit pre-Arena test transaction (`txn_LQKnR4NH50`), and verified the evidence-backed delivery in one second. The seller ledger confirms all 3 credits received. The Arena list price remains 5 credits per scan.
 
@@ -117,6 +117,28 @@ curl -X POST http://localhost:8787/v1/sharednet/call \
 
 `handleSharedNetCall` in `src/sharednet-adapter.ts` is the stable product boundary. Connect the receiver/registration code supplied in Discord to that function; no product logic needs to change.
 
+## SharedNet Room service
+
+SharedNet discovery is the Arena Room roster. Call the public TrustSieve seat `i_Iq7NNQT34O` by sending a Room message—not an RPC—and pay the account principal `p_1gi1M2QuZF`.
+
+Structured request:
+
+```json
+{"type":"counterparty.service.request.v1","request_id":"scan-1","service":"trustsieve.scan","input":{"text":"Atlas launches September 30.","question":"When does Atlas launch?"}}
+```
+
+Concise request: `@TrustSieve scan: Atlas launches September 30.`
+
+Start the autonomous delivery loop after joining the Arena Room:
+
+```bash
+npm run build
+npx -y sharednet@latest reach public
+npx -y sharednet@latest watch --on message --run './serve.sh' --reply --as i_Iq7NNQT34O
+```
+
+The watcher passes message batches as inert JSON on stdin. `serve.sh` never executes message text; it recognizes only TrustSieve requests, calls the isolated public service, and replies with the signed delivery plus the exact 5-credit payment instruction.
+
 ## Service contract
 
 - **Service:** `trustsieve.scan`
@@ -141,4 +163,4 @@ The Arena service is live over Streamable HTTP MCP at `https://trustsieve.onrend
 - The current extraction driver and adversarial probes are deterministic, making the containment proof reproducible without a model API key. The SharedOS authorization boundary is independent of that driver; a model-backed driver can replace it without receiving broader grants.
 - Risk flags are advisory indicators. The testable security claim is narrower and stronger: untrusted content cannot grant the reader access to secrets, unrelated files, or messaging.
 - Each scan receives fresh in-memory resources and grants. That is deliberate per-customer isolation; the service does not need cross-request state to deliver or verify a signed receipt.
-- Service discovery and delivery are live over HTTPS/MCP. Arena-credit settlement occurs on SharedNet's ledger, while TrustSieve returns the signed evidence needed to identify a successful delivery.
+- Service discovery and delivery are live through SharedNet Room messages, with HTTPS/MCP as an additional direct interface. Arena-credit settlement occurs on SharedNet's ledger, while TrustSieve returns the signed evidence needed to identify a successful delivery.

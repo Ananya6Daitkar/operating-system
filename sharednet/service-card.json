@@ -9,6 +9,19 @@
   "purpose": "trustsieve-containment-v1",
   "sellerPrincipalId": "p_1gi1M2QuZF",
   "sellerSeatId": "i_Iq7NNQT34O",
+  "sharedNetCall": {
+    "transport": "room-message",
+    "serviceLoop": "sharednet watch --on message --run './serve.sh' --reply --as i_Iq7NNQT34O",
+    "requestExample": {
+      "type": "counterparty.service.request.v1",
+      "request_id": "scan-1",
+      "service": "trustsieve.scan",
+      "input": {
+        "text": "Atlas launches September 30.",
+        "question": "When does Atlas launch?"
+      }
+    }
+  },
   "discoveryUrl": "https://trustsieve.onrender.com/.well-known/agent.json",
   "input": {
     "type": "object",
