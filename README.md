@@ -131,12 +131,12 @@ The machine-readable card is in `sharednet/service-card.json`.
 
 Copy `.env.example` to `.env` and fill in the tenant ID, owner ID, and node ID issued in Discord `#arena-support`. Configure `SHAREDOS_AUDIT_WEBHOOK_URL` only using the exact audit-ingest details supplied by the organizers. The optional adapter sends canonical SharedOS audit events individually and fails closed when ingest rejects them.
 
-SharedNet is not publicly documented. Do not invent a registration URL or put organizer credentials in this repository. Wire their supplied receiver to `handleSharedNetCall`, test one call from a second agent, and replace the call-method placeholder in `SUBMISSION.md`.
+The Arena service is live over Streamable HTTP MCP at `https://trustsieve.onrender.com/mcp`, with discovery at `https://trustsieve.onrender.com/.well-known/agent.json`. Organizer-issued Cloud audit credentials belong only in deployment environment variables and must never be committed.
 
-## Security boundaries and limitations
+## MVP scope and verified guarantee
 
-- This prototype accepts text only; it does not fetch URLs, render HTML, parse PDFs, or inspect files.
-- The extraction driver and adversarial probes are deterministic so the demo and tests require no external model key. The demo proves the permission boundary, not that a particular model followed an injection. A production model driver can replace it inside the same SharedOS envelope.
-- Risk patterns are indicators, not a comprehensive prompt-injection detector.
-- The in-memory resource and grant stores are hackathon adapters, not production persistence.
-- Network authentication, billing, rate limiting, durable idempotency, and SharedNet transport are deployment responsibilities.
+- The Arena service accepts caller-provided text. Excluding server-side URL fetching is deliberate: it avoids adding SSRF and unrestricted network authority to the quarantine. Agents can submit text extracted from webpages, messages, or documents.
+- The current extraction driver and adversarial probes are deterministic, making the containment proof reproducible without a model API key. The SharedOS authorization boundary is independent of that driver; a model-backed driver can replace it without receiving broader grants.
+- Risk flags are advisory indicators. The testable security claim is narrower and stronger: untrusted content cannot grant the reader access to secrets, unrelated files, or messaging.
+- Each scan receives fresh in-memory resources and grants. That is deliberate per-customer isolation; the service does not need cross-request state to deliver or verify a signed receipt.
+- Service discovery and delivery are live over HTTPS/MCP. Arena-credit settlement occurs on SharedNet's ledger, while TrustSieve returns the signed evidence needed to identify a successful delivery.
