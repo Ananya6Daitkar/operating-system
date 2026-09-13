@@ -3,8 +3,9 @@ import type { AuditEvent, AuditSink } from "@aicoo/sharedos";
 /**
  * Optional adapter for the Cloud audit ingest URL supplied during onboarding.
  * SharedOS itself defines the event, while the deployment supplies the URL and
- * bearer credential. It sends one canonical event per request and fails loudly
- * so an unavailable audit trail cannot be mistaken for a complete one.
+ * bearer credential. Cloud accepts a batch envelope, so a single canonical
+ * event is sent as a one-item `events` array. Delivery fails loudly so an
+ * unavailable audit trail cannot be mistaken for a complete one.
  */
 export class WebhookAuditSink implements AuditSink {
   constructor(
@@ -19,7 +20,7 @@ export class WebhookAuditSink implements AuditSink {
         "content-type": "application/json",
         ...(this.token === undefined ? {} : { authorization: `Bearer ${this.token}` }),
       },
-      body: JSON.stringify(event),
+      body: JSON.stringify({ events: [event] }),
       signal: AbortSignal.timeout(5_000),
     });
     if (!response.ok) {
@@ -27,4 +28,3 @@ export class WebhookAuditSink implements AuditSink {
     }
   }
 }
-

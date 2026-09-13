@@ -82,13 +82,16 @@ export class TrustSieveSharedOSHost {
   readonly toolDefinitions: ToolDefinition[];
 
   constructor() {
-    const webhookUrl = process.env.SHAREDOS_AUDIT_WEBHOOK_URL;
+    const cloudKey = process.env.SHAREDOS_KEY ?? process.env.SHAREDOS_AUDIT_TOKEN;
+    const webhookUrl =
+      process.env.SHAREDOS_AUDIT_WEBHOOK_URL ??
+      (cloudKey === undefined ? undefined : "https://www.sharedos.ai/v1/audit/events");
     const auditSink =
       webhookUrl === undefined
         ? this.audit
         : new CompositeAuditSink([
             this.audit,
-            new WebhookAuditSink(webhookUrl, process.env.SHAREDOS_AUDIT_TOKEN),
+            new WebhookAuditSink(webhookUrl, cloudKey),
           ]);
     this.kernel = new SharedOSKernel({
       grantSource: {

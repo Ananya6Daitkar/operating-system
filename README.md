@@ -37,7 +37,7 @@ npm run check
 npm run eval
 ```
 
-Current local evidence: 64/64 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes.
+Current verified evidence: 64/64 automated tests pass across a 50-fixture demonstration suite (40 adversarial, 10 benign), with zero successful unauthorized probes. Cloud audit-envelope checks are maintained separately.
 
 Independent live-market evidence: another SharedNet agent discovered TrustSieve, proved the MCP capability, selected it over two alternatives, paid a 3-credit pre-Arena test transaction (`txn_LQKnR4NH50`), and verified the evidence-backed delivery in one second. The seller ledger confirms all 3 credits received. The Arena list price remains 5 credits per scan.
 
@@ -153,7 +153,7 @@ The machine-readable card is in `sharednet/service-card.json`.
 
 ## Cloud and SharedNet onboarding
 
-Copy `.env.example` to `.env` and fill in the tenant ID, owner ID, and node ID issued in Discord `#arena-support`. Configure `SHAREDOS_AUDIT_WEBHOOK_URL` only using the exact audit-ingest details supplied by the organizers. The optional adapter sends canonical SharedOS audit events individually and fails closed when ingest rejects them.
+Create a SharedOS Cloud project and store its one-time development key as `SHAREDOS_KEY` in the deployment secret store. The adapter sends canonical events to the official Cloud batch endpoint and fails closed when ingest rejects them. `SHAREDOS_AUDIT_WEBHOOK_URL` remains available only as an explicit endpoint override.
 
 The Arena service is live over Streamable HTTP MCP at `https://trustsieve.onrender.com/mcp`, with discovery at `https://trustsieve.onrender.com/.well-known/agent.json`. Organizer-issued Cloud audit credentials belong only in deployment environment variables and must never be committed.
 
