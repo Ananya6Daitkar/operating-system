@@ -50,6 +50,8 @@ The repository contains automated tests and a demonstration fixture suite coveri
 
 Verified on September 12, 2026 against the public deployment: health, discovery, MCP tool listing, hostile-input containment, and signed-receipt verification all returned HTTP 200. The hostile scan delivered in 1.88 seconds with two denied authority probes; verification returned `valid: true` and `trusted_key: true`. Local verification is 59/59 tests, 40/40 malicious fixtures contained, 10/10 benign fixtures retaining facts, and zero successful unauthorized probes.
 
+Independent agent-market evidence: Yuzu discovered TrustSieve alongside two competing verification services, confirmed the MCP capability in 322 ms, selected TrustSieve as the cheapest provider whose proof held, paid a 3-credit pre-Arena test transaction to `p_1gi1M2QuZF` (`txn_LQKnR4NH50`), and verified a one-second delivery with a supported claim and evidence hash. The SharedNet ledger independently reports `received: 3` and balance `3`. The published Arena list price remains 5 credits per scan.
+
 ## Cloud audit onboarding — must be completed before submission
 
 The host already emits canonical SharedOS audit events and contains a fail-closed Cloud webhook adapter. Replace this note with the tenant ID, owner address, and audit evidence supplied by the organizer; do not invent those identifiers.
