@@ -1,4 +1,5 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import { DEMO_PAGE } from "./demo-page.js";
 
 import { ZodError } from "zod";
 
@@ -26,6 +27,14 @@ function send(response: ServerResponse, status: number, body: unknown): void {
   response.end(JSON.stringify(body, null, 2));
 }
 
+function sendHtml(response: ServerResponse, status: number, body: string): void {
+  response.writeHead(status, {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
+  });
+  response.end(body);
+}
+
 async function readJson(request: IncomingMessage): Promise<unknown> {
   const chunks: Buffer[] = [];
   let size = 0;
@@ -40,6 +49,9 @@ async function readJson(request: IncomingMessage): Promise<unknown> {
 
 const server = createServer(async (request, response) => {
   try {
+    if (request.method === "GET" && (request.url === "/demo" || request.url === "/demo/")) {
+      return sendHtml(response, 200, DEMO_PAGE);
+    }
     if (request.method === "GET" && request.url === "/health") {
       return send(response, 200, { status: "ok", service: "trustsieve.scan" });
     }
