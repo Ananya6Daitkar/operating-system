@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "trustsieve_shield",
+      "front_man": "trustsieve_assistant",
+      "aliases": [
+        "trustsieve_shield",
+        "trustsieve_assistant",
+        "TrustSieve Shield"
+      ],
+      "url": "trustsieve_shield"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

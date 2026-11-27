@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "trustsieve_shield",
+  "front_man": "trustsieve_assistant",
+  "available": false,
+  "reason": "The browser network uses same-origin site actions; the existing hosted MCP service remains available at /mcp."
+}

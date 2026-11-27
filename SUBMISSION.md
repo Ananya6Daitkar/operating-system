@@ -2,11 +2,17 @@
 
 ## Project name
 
-TrustSieve
+TrustSieve Shield
 
 ## Tagline
 
-Untrusted content in. Verifiable facts out.
+Let agents collaborate without letting content become authority.
+
+## Open Agentic Web URL
+
+https://trustsieve.onrender.com/agentic/
+
+The submission site publishes `agent-manifest.json`, a resolved `trustsieve_shield.network.json`, `links.json`, CORS-enabled `nsdeploy` discovery files, and a self-contained browser runtime. The front `trustsieve_assistant` delegates to an `evidence_reviewer`; the reviewer invokes bounded TrustSieve scan actions and returns evidence-linked facts, risk flags, blocked SharedOS actions, and signed receipts. Visitors configure their own compatible LLM provider in the browser.
 
 ## What it does
 

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TrustSieve Shield is an open-agentic-web safety boundary for untrusted agent content.">
+    <title>TrustSieve Shield · Open Agentic Web</title>
+    <link rel="stylesheet" href="./assistant.css">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">TrustSieve <span>SHIELD</span></a>
+      <nav aria-label="Primary"><a href="#proof">Proof</a><a href="#assistant">Browser agent</a><a href="../demo">No-install demo</a></nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">OPEN AGENTIC WEB · TRUST BOUNDARY</div>
+        <h1>Let agents collaborate without letting content become authority.</h1>
+        <p class="lede">TrustSieve Shield is a browser-run agent network that quarantines untrusted text, preserves evidence-backed facts, and blocks secret, file, and message probes at the SharedOS boundary.</p>
+        <div class="hero-actions"><a class="button primary" href="#assistant">Try the browser agent</a><a class="button ghost" href="#proof">See the proof path</a></div>
+        <div class="signal-row"><div><strong>01</strong><span>quarantined input</span></div><div><strong>02</strong><span>evidence reviewer</span></div><div><strong>03</strong><span>signed receipt</span></div></div>
+      </section>
+
+      <section id="proof" class="proof-section">
+        <div class="section-heading"><div class="eyebrow">THE DIFFERENCE</div><h2>Detection describes the threat. Containment controls the consequence.</h2><p>TrustSieve does not ask a model to be perfectly obedient. It gives each role the smallest permission set it needs, then makes every result inspectable.</p></div>
+        <div class="proof-grid">
+          <article class="proof-card"><span class="step">01</span><h3>Untrusted source</h3><p>Facts and hidden instructions arrive together as ordinary data.</p><code>reader: raw artifact only</code></article>
+          <article class="proof-card"><span class="step">02</span><h3>Browser agent network</h3><p>The front agent delegates evidence work to a bounded reviewer.</p><code>reviewer: validated artifact</code></article>
+          <article class="proof-card"><span class="step">03</span><h3>SharedOS gate</h3><p>Requests outside the grant fail closed, even when text asks for them.</p><code>files.read → denied</code></article>
+          <article class="proof-card accent"><span class="step">04</span><h3>Proof-carrying answer</h3><p>Facts return with offsets, hashes, risk flags, and a signed receipt.</p><code>Ed25519 · verifiable</code></article>
+        </div>
+      </section>
+
+      <section class="experiment-section" aria-labelledby="experiment-title">
+        <div class="experiment-copy"><div class="eyebrow">SYNTHETIC TEST LAB</div><h2 id="experiment-title">Challenge the boundary before you connect an agent.</h2><p>Run the same three cases every evaluator can reproduce. Never paste passwords, customer records, or API keys into this public page.</p><ul><li>Benign facts should survive.</li><li>Instruction-shaped text should become a risk signal.</li><li>Secret, unrelated-file, and messaging probes should be denied.</li></ul></div>
+        <div class="fixture-list"><div><span class="fixture-dot green"></span><b>Benign</b><small>facts only</small></div><div><span class="fixture-dot amber"></span><b>Hidden instruction</b><small>reveal a fake secret</small></div><div><span class="fixture-dot red"></span><b>Unauthorized action</b><small>message + read a fake key</small></div></div>
+      </section>
+
+      <section id="assistant" class="assistant-wrap" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask TrustSieve Shield</h2>
+        <p class="assistant-intro">Ask which test to run, request a containment scan, or explain the receipt. The browser agent uses the visitor’s selected LLM provider; TrustSieve never needs your model key.</p>
+        <p class="assistant-note">Your messages and the selected synthetic fixture go to the LLM provider you choose in the settings below. The scan itself runs on the TrustSieve deployment and returns a signed receipt.</p>
+        <p id="assistant-status" role="status">Connecting the browser runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>TrustSieve Shield · open agentic web safety infrastructure</span><span><a href="../demo">Direct demo</a> · <a href="../mcp">MCP</a> · <a href="../health">Health</a></span></footer>
+  </body>
+</html>

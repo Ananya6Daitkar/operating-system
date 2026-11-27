@@ -43,6 +43,12 @@ Independent live-market evidence: another SharedNet agent discovered TrustSieve,
 
 The included `render.yaml` pins the service to Render's `free` plan and asks Render to generate a persistent high-entropy signing secret. TrustSieve deterministically derives its Ed25519 seed from that secret, so signatures survive restarts without committing a key to the repository.
 
+## Open Agentic Web edition
+
+The public `/agentic/` path is a browser-run edition of TrustSieve Shield for the Open Agentic Web Challenge. It publishes the challenge's `agent-manifest.json`, resolved `trustsieve_shield.network.json`, `links.json`, generated `nsdeploy` discovery files, and the reference browser runtime. The network has a front `trustsieve_assistant` and an `evidence_reviewer`; the reviewer can call two bounded same-origin site actions: `get_demo_cases` and `run_containment_scan`.
+
+Visitors choose their own compatible LLM provider in the runtime's settings. The provider key stays in the visitor's browser and is never sent to TrustSieve. The browser agent delegates evidence work to the reviewer, while the actual containment boundary and signed receipt remain enforced by the TrustSieve service. The existing `/demo` and `/mcp` routes remain available as no-install and direct-integration paths.
+
 Every delivery is signed with Ed25519. Pin the deployment key from `GET /v1/signing-key`, then verify a receipt through the free `trustsieve_verify_receipt` MCP tool or `POST /v1/verify-receipt`.
 
 ## Architecture

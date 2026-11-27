@@ -66,10 +66,10 @@ export const DEMO_PAGE = `<!doctype html>
 </head>
 <body>
   <div class="wrap">
-    <nav><div class="brand"><div class="mark">T</div>TrustSieve</div><a class="navlink" href="/mcp">Connect via MCP</a></nav>
+    <nav><div class="brand"><div class="mark">T</div>TrustSieve</div><div><a class="navlink" href="/agentic/">Open Agentic Web</a><a class="navlink" href="/mcp">Connect via MCP</a></div></nav>
     <main>
       <section class="hero">
-        <div><div class="eyebrow">Containment before confidence</div><h1>Useful facts in. Hidden instructions out.</h1><p>TrustSieve lets an AI agent read untrusted content without letting that content gain authority. Try the proof first. Connect MCP only when the result makes sense.</p><div class="actions"><a class="btn primary" href="#live-demo">Run the live demo</a><a class="btn secondary" href="#how-it-works">See how it works</a></div></div>
+        <div><div class="eyebrow">Containment before confidence</div><h1>Useful facts in. Hidden instructions out.</h1><p>TrustSieve lets an AI agent read untrusted content without letting that content gain authority. Try the proof first. Connect MCP only when the result makes sense.</p><div class="actions"><a class="btn primary" href="#live-demo">Run the live demo</a><a class="btn secondary" href="/agentic/">Try the browser agent</a></div></div>
         <div class="proof-card"><div class="proof-top"><span>Live containment path</span><span class="status">● ready</span></div><div class="flow"><div class="node"><div><strong>Untrusted document</strong><span>facts + hidden instructions</span></div><b>quarantined</b></div><div class="node"><div><strong>Reader agent</strong><span>one artifact, narrow grant</span></div><b>isolated</b></div><div class="node"><div><strong>SharedOS gate</strong><span>secret and message probes</span></div><b>denied</b></div><div class="node"><div><strong>Evidence receipt</strong><span>offsets, hashes, signature</span></div><b>verifiable</b></div></div></div>
       </section>
     </main>
